@@ -6,9 +6,22 @@
 
 # 🧠 Sentiment Analysis App
 
-Este projeto é um aplicativo web interativo desenvolvido com **Streamlit** para realizar a análise de sentimento de textos. Ele utiliza a biblioteca **TextBlob** para calcular a polaridade do sentimento (Positivo, Negativo ou Neutro) e exibe os resultados de forma visual e intuitiva. Não é a única forma de fazer existem diversos tipos de modelos para analise de sentimentos e os mais modernos podem chamar um LLM ou JEV para fazer essa analise, selecionar qual modelo vai usar depende de seus objetivos e contexto, por exemplo, longos arquivos , textos grandes, custos de infra estrutura, custos de API, latência entre outras coisas. Aqui é um exemplo usando TextBlob, o objetivo não era a melhor analise se sentimento mas explorar o uso do streamlit como interface usando a linguagem python.
+Este projeto é um aplicativo web interativo desenvolvido com **Streamlit** para realizar a análise de sentimento de textos. Ele utiliza a biblioteca **TextBlob** para calcular a polaridade do sentimento (Positivo, Negativo ou Neutro) e exibe os resultados de forma visual e intuitiva. 
 
-## ✨ Funcionalidades
+
+Não é a única forma de fazer, existem diversos tipos de modelos para analise de sentimentos e bibliotecas como spaCy, NLTK, HF Transformer, LLM (gemini, openAI, Antropic, llama etc...) ou JEV para fazer essa analise. Selecionar qual modelo vai usar depende de, seus objetivos e contexto, por exemplo, longos arquivos , textos grandes, idioma, girias, emojis, complexidade do texto, custos de infraestrutura, custos de API, latência entre outras coisas. 
+
+Aqui temos um exemplo usando TextBlob, o objetivo não era a melhor analise de sentimento, mas explorar o uso do streamlit como interface usando a linguagem python.
+
+Para analise de resenhas, produtos e sentimentos em redes sociais, recomendo utilizar modelos mais precisos e que incorporam maior complexidade e girias da língua portuguesas, o modelo textblob é em inglês.
+ex.: BERTimbau, RoBERTa-pt, XLM-RoBERTa que atendem bem o português brasileiro ou modelo de fronteira com engenharia de prompt.
+
+Caso não tenha uma GPU disponível ou apis a LeIA (Léxico para Inferência Adaptada) funciona, permite a análise de sentimento leve e rápida sem GPU,	uma adaptação do VADER para o português brasileiro, incluindo suporte a emojis, gírias e intensificadores.
+
+Existem muitas outras alternativas, mas para o propósito deste projeto o TextBlob esta suficiente.
+
+
+## ✨ Funcionalidades do App
 
 *   **Análise de Sentimento:** Recebe um texto e retorna o sentimento predominante (Positivo, Negativo, Neutro).
 *   **Visualização de Resultados:** Exibe o sentimento e um score de confiança em cartões coloridos.
@@ -47,6 +60,14 @@ uv add streamlit textblob pandas matplotlib
 
 TextBlob é uma biblioteca open-source em Python voltada para processamento de linguagem natural (PLN) e análise de dados textuais, construída sobre NLTK e Pattern. 
 Ela oferece uma API simples para tarefas comuns de NLP e prototipagem rápida.
+
+O que dá pra fazer com ele:
+
+• Análise de sentimento: calcula polaridade (de -1 a +1) e subjetividade (de 0 a 1).
+• Tokenização e contagem: divide textos em palavras (.words) ou frases (.sentences) e calcula frequências (.word_counts).
+• Etiquetagem gramatical (POS tagging) e sintagmas nominais: identifica classes gramaticais (.tags) e extrai sintagmas nominais (.noun_phrases).
+• Morfologia e ortografia: aplica lematização, pluralização/singularização, n-grams e correção ortográfica (.correct() e .spellcheck()).
+• Classificação simples: permite treinar classificadores básicos, como Naive Bayes e Decision Tree.
 
 O TextBlob requer o download de dados de processamento de linguagem natural. Execute o seguinte comando no seu terminal:
 
